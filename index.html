@@ -45,7 +45,7 @@
   --bg:#F2EFE8;--paper:#FBF9F4;--ink:#15181D;--muted:#5B616B;--honey:#F0A33C;--honey-ink:#9A5A08;
   --line:rgba(21,24,29,.13);--grid:rgba(21,24,29,.05);--band:#15181D;--band-text:#F2EFE8;--band-muted:#A9AFB8;--band-sep:#F0A33C;
   --lift:0 1px 0 rgba(21,24,29,.05),0 22px 44px -26px rgba(21,24,29,.45);
-  --vault:#15181D;--vault-line:rgba(240,163,60,.35);--soon:#4F8FD6;--soon-ink:#25609E;
+  --vault:#15181D;--vault-line:rgba(240,163,60,.35);--soon:#4F8FD6;--soon-ink:#25609E;--live:#2E9E5B;--live-ink:#1C7A42;
   --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
   --display:"Biber Display",var(--sans);
@@ -59,14 +59,14 @@
 }
 :root[data-theme="dark"]{--bg:#15181D;--paper:#1C2026;--ink:#F2EFE8;--muted:#A9AFB8;--honey-ink:#F0A33C;
   --line:rgba(242,239,232,.13);--grid:rgba(242,239,232,.035);--band:#F0A33C;--band-text:#15181D;--band-muted:#3B3322;--band-sep:#15181D;
-  --lift:0 1px 0 rgba(0,0,0,.2),0 22px 44px -26px rgba(0,0,0,.8);--vault:#0E1013;--vault-line:rgba(240,163,60,.45);--soon:#6FA8E8;--soon-ink:#8DBBF0;
+  --lift:0 1px 0 rgba(0,0,0,.2),0 22px 44px -26px rgba(0,0,0,.8);--vault:#0E1013;--vault-line:rgba(240,163,60,.45);--soon:#6FA8E8;--soon-ink:#8DBBF0;--live:#4CC27A;--live-ink:#72D598;
   --rings-a:url(img/rings-a-dark.webp);--rings-b:url(img/rings-b-dark.webp);--rings-c:url(img/rings-c-dark.webp);--grain:url(img/grain-dark.png);
   --sc-sky:#1E2A31;--sc-hill:#24343B;--sc-bank:#3A3328;--sc-water:#2E6E7B;--sc-ripple:#4C93A0;--sc-trunk:#B8721C;--sc-leaf:#4F8A48;--sc-leaf2:#3E7239;
   --sc-log:#A9671F;--sc-logend:#D9A55A;--sc-logring:#7A4A10;--sc-beaver:#090B0E;--sc-reed:#4F7A43;--sc-cat:#8B5A2B}
 /* Biber mode: the pond at dusk, when beavers get to work. Warm and soft on the eyes: no bright white, little blue */
 :root[data-theme="biber"]{--bg:#0F2A2E;--paper:#163539;--ink:#F6EAD3;--muted:#B8C7C0;--honey:#F5B14E;--honey-ink:#F5B14E;
   --line:rgba(246,234,211,.15);--grid:rgba(246,234,211,.04);--band:#F5B14E;--band-text:#0F2A2E;--band-muted:#4A3A1E;--band-sep:#0F2A2E;
-  --lift:0 1px 0 rgba(0,0,0,.25),0 24px 46px -26px rgba(0,0,0,.85);--vault:#0A1F22;--vault-line:rgba(245,177,78,.45);--soon:#8DB7E6;--soon-ink:#A9CAF0;
+  --lift:0 1px 0 rgba(0,0,0,.25),0 24px 46px -26px rgba(0,0,0,.85);--vault:#0A1F22;--vault-line:rgba(245,177,78,.45);--soon:#8DB7E6;--soon-ink:#A9CAF0;--live:#6FD39A;--live-ink:#92E2B3;
   --rings-a:url(img/rings-a-biber.webp);--rings-b:url(img/rings-b-biber.webp);--rings-c:url(img/rings-c-biber.webp);--grain:url(img/grain-dark.png);
   --sc-sky:#1D3E44;--sc-hill:#24494F;--sc-bank:#3B3427;--sc-water:#2E7480;--sc-ripple:#5BA3AE;--sc-trunk:#B8721C;--sc-leaf:#4F8A48;--sc-leaf2:#3E7239;
   --sc-log:#A9671F;--sc-logend:#E0AE60;--sc-logring:#7A4A10;--sc-beaver:#081315;--sc-reed:#4F7A43;--sc-cat:#9A6630;
@@ -74,7 +74,7 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme]){--bg:#15181D;--paper:#1C2026;--ink:#F2EFE8;--muted:#A9AFB8;--honey-ink:#F0A33C;
     --line:rgba(242,239,232,.13);--grid:rgba(242,239,232,.035);--band:#F0A33C;--band-text:#15181D;--band-muted:#3B3322;--band-sep:#15181D;
-    --lift:0 1px 0 rgba(0,0,0,.2),0 22px 44px -26px rgba(0,0,0,.8);--vault:#0E1013;--vault-line:rgba(240,163,60,.45);--soon:#6FA8E8;--soon-ink:#8DBBF0;
+    --lift:0 1px 0 rgba(0,0,0,.2),0 22px 44px -26px rgba(0,0,0,.8);--vault:#0E1013;--vault-line:rgba(240,163,60,.45);--soon:#6FA8E8;--soon-ink:#8DBBF0;--live:#4CC27A;--live-ink:#72D598;
     --rings-a:url(img/rings-a-dark.webp);--rings-b:url(img/rings-b-dark.webp);--rings-c:url(img/rings-c-dark.webp);--grain:url(img/grain-dark.png)}
 }
 .switching,.switching *{transition:background-color .3s,color .3s,border-color .3s!important}
@@ -235,6 +235,9 @@ h2{margin:0;font-family:var(--display);font-size:clamp(2rem,4.6vw,3.1rem);line-h
 /* not in testing yet: its own calm blue, a hollow dot that does not blink */
 .chips li.status.soon{color:var(--soon-ink);border-color:color-mix(in srgb,var(--soon) 55%,transparent)}
 .chips li.status.soon::before{background:none;border:1.5px solid var(--soon);animation:none;box-sizing:border-box}
+/* published on Google Play: green, a steady solid dot */
+.chips li.status.live{color:var(--live-ink);border-color:color-mix(in srgb,var(--live) 55%,transparent)}
+.chips li.status.live::before{background:var(--live);animation:none}
 .game .actions{margin-top:auto;align-items:center;gap:18px}
 .game .btn{min-height:46px;padding:0 18px;font-size:.98rem}
 .play-badge{display:inline-block;line-height:0;margin:-6px -8px}
@@ -735,7 +738,7 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
           <div><h3>CosmicPods</h3><p>Planet Sort Puzzle</p></div>
         </div>
         <p class="desc">A ball sort puzzle in space: sort planets, beat 100 bosses and clear 1000 levels.</p>
-        <ul class="chips mono"><li>Puzzle</li><li>Android</li><li class="status">On Google Play</li></ul>
+        <ul class="chips mono"><li>Puzzle</li><li>Android</li><li class="status live">Published</li></ul>
         <div class="actions">
           <a class="btn primary" href="https://cosmicpods.biberbit.com/">Game page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.biberbit.cosmosort" rel="noopener"><img src="img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>
