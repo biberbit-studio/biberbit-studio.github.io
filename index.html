@@ -278,6 +278,24 @@ h2{margin:0;font-family:var(--display);font-size:clamp(2rem,4.6vw,3.1rem);line-h
 .early .btn{min-height:46px;padding:0 18px;font-size:.98rem}
 @media(max-width:560px){.early{padding:22px}.early h3{font-size:1.6rem}}
 
+/* ---------- The Beavers Brook: turn the log so the rain runs into the pond ---------- */
+.js .teaser.brook{cursor:pointer}
+.brook{background:#cfe3c0}
+.bk-cloud{position:absolute;left:13.7%;top:.8%;width:23%;z-index:2;pointer-events:none;animation:bkfloat 5s steps(20) infinite}
+@keyframes bkfloat{50%{translate:6px 2px}}
+.bk-log{position:absolute;left:17.6%;top:45.8%;width:29.3%;z-index:3;pointer-events:none;transform:rotate(var(--a,-22deg));transition:transform .25s var(--spring)}
+.bk-basin{position:absolute;left:43%;top:66.4%;width:25.4%;height:36%;z-index:1;border-radius:6px 6px 0 0;border-top:7px solid #6FA34A;background:linear-gradient(#8A5A34,#6B4226);box-shadow:inset 0 3px 0 #86B95C}
+.bk-pocket{position:absolute;left:4.6%;right:4.6%;top:8%;bottom:8%;overflow:hidden;border-radius:0 0 10px 10px;background:#3E2716;box-shadow:inset 0 4px 8px rgba(0,0,0,.45)}
+.bk-water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#9FDDF2,#4FA8D8);box-shadow:inset 0 3px 0 rgba(255,255,255,.6);transition:height .25s ease-out}
+.bk-water.drain{transition:height 1s ease-in}
+.bk-beaver{position:absolute;left:71.5%;top:41.4%;width:10.7%;z-index:2;pointer-events:none;transform-origin:50% 100%}
+.bk-beaver.yay{animation:bkyay .55s var(--spring) 3}
+@keyframes bkyay{40%{transform:translateY(-16%) rotate(-6deg)}}
+.bk-rain{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.workshop.side{grid-column:auto;align-content:center}
+@media(min-width:760px){.workshop.side{grid-template-columns:1fr}}
+@media(max-width:560px){.game.soon .teaser.brook{aspect-ratio:1024/500}}
+
 /* ---------- coming soon: two tiny playable teasers ---------- */
 .soon-head{grid-column:1/-1;margin:14px 0 -6px}
 .game.soon .shot>img:first-child{transform:none}
@@ -687,7 +705,7 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
       <a class="btn primary" href="#games">See our games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn ghost" href="#contact">Say hello</a>
     </div>
-    <p class="note mono"><span>1 on Google Play</span><span>3 in testing</span><span>More in the workshop</span></p>
+    <p class="note mono"><span>1 on Google Play</span><span>3 in testing</span><span>1 coming soon</span><span>More in the workshop</span></p>
   </div>
   <div class="stage" id="stage">
     <i class="floor" aria-hidden="true"></i>
@@ -723,7 +741,7 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
       <p class="eyebrow mono"><i></i><b>01</b> Games</p>
       <h2>Our games</h2>
     </div>
-    <p>CosmicPods is out now on Google Play, and three more are in closed testing.</p>
+    <p>CosmicPods is out now on Google Play, three more are in closed testing, and one is on the way.</p>
   </div>
   <div class="games">
     <article class="game rv">
@@ -810,8 +828,43 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
         </div>
         <p class="desc">One fish is not like the others. Find it before the clock runs out!</p>
         <ul class="chips mono"><li>Puzzle</li><li>Android</li><li class="status">In closed testing</li></ul>
+        <div class="actions">
+          <a class="btn ghost" href="#early">Play it early</a>
+        </div>
       </div>
     </article>
+    <article class="game soon rv">
+      <div class="shot teaser brook pausable" id="brook" aria-hidden="true">
+        <img src="img/brook-bg-1024.webp" srcset="img/brook-bg-640.webp 640w, img/brook-bg-1024.webp 1024w" sizes="(min-width:860px) 540px, 92vw" width="1024" height="500" alt="" loading="lazy">
+        <img class="bk-cloud" src="img/brook-cloud.webp" width="300" height="188" alt="" loading="lazy">
+        <i class="bk-basin"><i class="bk-pocket"><i class="bk-water" id="bk-water"></i></i></i>
+        <img class="bk-log" id="bk-log" src="img/brook-log.webp" width="420" height="59" alt="" loading="lazy">
+        <img class="bk-beaver" id="bk-beaver" src="img/brook-beaver.webp" width="180" height="215" alt="" loading="lazy">
+        <canvas class="bk-rain" id="bk-rain"></canvas>
+        <span class="tag mono">Game 05</span>
+        <span class="say mono" id="brook-say">Tap to turn the log</span>
+      </div>
+      <div class="body">
+        <div class="id">
+          <img src="img/brook-icon.webp" width="192" height="192" alt="" loading="lazy">
+          <div><h3>The Beavers Brook</h3><p>Beaver Puzzle Adventure</p></div>
+        </div>
+        <p class="desc">Help a little beaver bring the brook back: route the rain, fell trees, hop across logs and play a whole map of cute mini games.</p>
+        <ul class="chips mono"><li>Puzzle</li><li>Arcade</li><li>Android</li><li class="status soon">Coming soon</li></ul>
+      </div>
+    </article>
+    <div class="workshop side rv" id="workshop" style="transition-delay:.08s">
+      <div>
+        <p class="eyebrow mono"><i></i>In the workshop</p>
+        <h3>More games are cooking</h3>
+        <p>Top secret for now. Each new game gets its own page here first.</p>
+      </div>
+      <ul class="vault" aria-label="Unannounced games">
+        <li><b aria-hidden="true">?</b><small class="mono">Classified</small></li>
+        <li><b aria-hidden="true">?</b><small class="mono">Classified</small></li>
+        <li><b aria-hidden="true">?</b><small class="mono">Classified</small></li>
+      </ul>
+    </div>
     <div class="early rv" id="early">
       <div class="early-text">
         <p class="eyebrow mono"><i></i>Early access</p>
@@ -825,18 +878,6 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
           <span class="early-games"><a class="btn ghost" href="https://play.google.com/apps/testing/com.biberbit.bugsandblocks" rel="noopener">Bugs &amp; Blocks</a><a class="btn ghost" href="https://play.google.com/apps/testing/com.biberbit.lizardlick" rel="noopener">Lizard Lick</a><a class="btn ghost" href="https://play.google.com/apps/testing/com.biberbit.oddfish" rel="noopener">Odd Fish</a></span></div></li>
         <li><b class="mono">3</b><div><h4>Tell us what you think</h4><p>Bugs, ideas, a level that is too hard: <a href="mailto:support@biberbit.com">support@biberbit.com</a></p></div></li>
       </ol>
-    </div>
-    <div class="workshop rv" id="workshop">
-      <div>
-        <p class="eyebrow mono"><i></i>In the workshop</p>
-        <h3>More games are cooking</h3>
-        <p>Top secret for now. Each new game gets its own page here first.</p>
-      </div>
-      <ul class="vault" aria-label="Unannounced games">
-        <li><b aria-hidden="true">?</b><small class="mono">Classified</small></li>
-        <li><b aria-hidden="true">?</b><small class="mono">Classified</small></li>
-        <li><b aria-hidden="true">?</b><small class="mono">Classified</small></li>
-      </ul>
     </div>
   </div>
 </div></section>
@@ -1404,8 +1445,70 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
     scene.classList.remove("snap");
   })();
 
+  /* ---- The Beavers Brook: the cloud rains, a tap turns the log, water that runs off the low end fills the pond ---- */
+  (function(){
+    var box = $("brook"); if (!box) return;
+    var cv = $("bk-rain"), ctx = cv.getContext("2d"), log = $("bk-log"), water = $("bk-water"), beaver = $("bk-beaver"), say = $("brook-say");
+    var ANG = [-22, 0, 22], ai = 0, a = -22, LX = 330, LY = 250, HALF = 150, CAP = 70, caught = 0, state = "rain", acc = 0, last = 0;
+    var BX0 = 452, BX1 = 688, BBOT = 488, BTOP = 352, GROUND = 432, drops = [], bits = [];
+    function rad(d){ return d * Math.PI / 180; }
+    function setA(){ log.style.setProperty("--a", ANG[ai] + "deg"); }
+    function wTop(){ return BBOT - Math.min(1, caught / CAP) * (BBOT - BTOP); }
+    function fill(){ water.style.height = Math.min(100, caught / CAP * 100) + "%"; }
+    function hello(){ say.textContent = "Tap to turn the log"; }
+    if (calm){ ai = 2; setA(); caught = CAP * .6; fill(); say.textContent = "Rain into the pond"; return; }
+    setA(); hello();
+    box.addEventListener("click", function(){ if (state === "rain"){ ai = (ai + 1) % 3; setA(); } });
+    function splash(x, y, n){ for (var i = 0; i < n; i++) bits.push({x: x, y: y, vx: (Math.random() - .5) * 160, vy: -60 - Math.random() * 120, l: .35 + Math.random() * .2}); }
+    function full(){
+      state = "full"; beaver.classList.add("yay"); say.innerHTML = 'Pond full! <b style="color:#F6D35B">&#9733;&#9733;&#9733;</b>';
+      setTimeout(function(){
+        water.classList.add("drain"); caught = 0; fill(); beaver.classList.remove("yay");
+        setTimeout(function(){ water.classList.remove("drain"); ai = 0; setA(); state = "rain"; hello(); }, 1000);
+      }, 3200);
+    }
+    function frame(now){
+      requestAnimationFrame(frame);
+      var dt = Math.min(.05, ((now - last) / 1000) || 0); last = now;
+      if (!box.classList.contains("live") || box.classList.contains("hush") || document.hidden) return;
+      var r = box.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), cw = Math.round(r.width * k), ch = Math.round(r.height * k);
+      if (cv.width !== cw || cv.height !== ch){ cv.width = cw; cv.height = ch; }
+      a += (ANG[ai] - a) * Math.min(1, dt * 14);
+      var sn = Math.sin(rad(a)), cs = Math.cos(rad(a)), tn = Math.tan(rad(a)), dir = a > 4 ? 1 : a < -4 ? -1 : 0;
+      if (state === "rain"){ acc += dt * 24; while (acc > 1){ acc--; drops.push({x: 215 + Math.random() * 100, y: 128, vx: 0, vy: 80 + Math.random() * 40, m: 0}); } }
+      for (var i = drops.length - 1; i >= 0; i--){
+        var d = drops[i];
+        if (d.m === 0){                                   /* in the air */
+          var py = d.y; d.vy += 900 * dt; d.x += d.vx * dt; d.y += d.vy * dt;
+          var sy = LY + (d.x - LX) * tn - 14;
+          if (!d.off && Math.abs(d.x - LX) < HALF * cs && py <= sy + 4 && d.y >= sy){ d.m = 1; d.s = (d.x - LX) / cs; d.v = 0; d.dr = Math.random() < .5 ? -1 : 1; continue; }
+          if (d.x > BX0 && d.x < BX1 && d.y >= wTop()){
+            drops.splice(i, 1); splash(d.x, wTop(), 2);
+            if (state === "rain"){ caught++; fill(); say.textContent = "Filling the pond... " + Math.round(caught / CAP * 100) + "%"; if (caught >= CAP) full(); }
+            continue;
+          }
+          if (d.y >= GROUND && (d.x < BX0 - 14 || d.x > BX1 + 14)){ drops.splice(i, 1); splash(d.x, GROUND, 2); continue; }
+          if (d.y > 520) drops.splice(i, 1);
+        } else {                                          /* running along the log */
+          var g = dir === 0 ? d.dr * .12 : sn;
+          d.v += 900 * g * dt; d.s += d.v * dt;
+          if (Math.abs(d.s) >= HALF){ d.m = 0; d.off = true; d.x = LX + (d.s > 0 ? 1 : -1) * HALF * cs; d.y = LY + (d.s > 0 ? 1 : -1) * HALF * sn - 14; d.vx = d.v * cs * .5; d.vy = Math.max(30, d.v * sn * .5); }
+          else { d.x = LX + d.s * cs; d.y = LY + d.s * sn - 14; }
+        }
+      }
+      for (var j = bits.length - 1; j >= 0; j--){ var b = bits[j]; b.l -= dt; if (b.l <= 0){ bits.splice(j, 1); continue; } b.vy += 700 * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
+      var s = cv.width / 1024;
+      ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, 1024, 500);
+      ctx.fillStyle = "rgba(112,190,236,.95)";
+      for (var q = 0; q < drops.length; q++){ var e = drops[q]; if (e.m) ctx.fillRect(e.x - 3, e.y - 3, 6, 4); else ctx.fillRect(e.x - 1.6, e.y - 6, 3.2, 9); }
+      ctx.fillStyle = "rgba(190,230,250,.9)";
+      for (var u = 0; u < bits.length; u++) ctx.fillRect(bits[u].x - 1.5, bits[u].y - 1.5, 3, 3);
+    }
+    requestAnimationFrame(frame);
+  })();
+
   /* while the page scrolls, everything that moves on its own holds still */
-  var hushers = [pond, jungle, flies, night, scene, lantern].filter(Boolean), hushT = 0, hushed = false;
+  var hushers = [pond, jungle, flies, night, scene, lantern, $("brook")].filter(Boolean), hushT = 0, hushed = false;
   addEventListener("scroll", function(){
     if (!hushed){ hushed = true; hushers.forEach(function(t){ t.classList.add("hush"); }); }
     clearTimeout(hushT);
