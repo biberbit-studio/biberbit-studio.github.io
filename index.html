@@ -296,6 +296,17 @@ h2{margin:0;font-family:var(--display);font-size:clamp(2rem,4.6vw,3.1rem);line-h
 @media(min-width:760px){.workshop.side{grid-template-columns:1fr}}
 @media(max-width:560px){.game.soon .teaser.brook{aspect-ratio:1024/500}}
 
+/* ---------- Relight Realms: turn two mirrors, the beam lights the gem, the realm wakes ---------- */
+.relight{background:#0b1020}
+.rl-lit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;clip-path:circle(0% at 62.5% 24%);transition:clip-path 1.5s cubic-bezier(.3,.7,.2,1)}
+.relight.won .rl-lit{clip-path:circle(125% at 62.5% 24%)}
+.relight.fade .rl-lit{opacity:0;transition:opacity .9s}
+.rl-piece{position:absolute;left:calc((var(--x) - 66) / 1024 * 100%);top:calc((var(--y) - 66) / 500 * 100%);width:12.9%;z-index:2;pointer-events:none}
+.js .rl-m{pointer-events:auto;cursor:pointer;transform:rotate(var(--r,90deg));transition:transform .3s var(--spring)}
+.rl-on{opacity:0;transition:opacity .5s}
+.relight.won .rl-on{opacity:1}
+.rl-beam{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+@media(max-width:560px){.game.soon .teaser.relight{aspect-ratio:1024/500}}
 
 /* ---------- Restfall: tilt the plank, the ball gets one run to come to rest in the cup ---------- */
 .js .teaser.restfall{cursor:pointer}
@@ -713,7 +724,7 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
       <a class="btn primary" href="#games">See our games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn ghost" href="#contact">Say hello</a>
     </div>
-    <p class="note mono"><span>4 on Google Play</span><span>1 in testing</span><span>1 coming soon</span><span>More in the workshop</span></p>
+    <p class="note mono"><span>4 on Google Play</span><span>1 in testing</span><span>2 coming soon</span><span>More in the workshop</span></p>
   </div>
   <div class="stage" id="stage">
     <i class="floor" aria-hidden="true"></i>
@@ -739,8 +750,8 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
 </div></section>
 
 <div class="ticker pausable" aria-hidden="true"><div class="track">
-  <span>Sort planets</span><span>Spot the odd fish</span><span>Swat bugs</span><span>Lick the right bug</span><span>Beat bosses</span><span>Grow flowers</span><span>Clear lines</span><span>Train your brain</span><span>Collect everything</span>
-  <span>Sort planets</span><span>Spot the odd fish</span><span>Swat bugs</span><span>Lick the right bug</span><span>Beat bosses</span><span>Grow flowers</span><span>Clear lines</span><span>Train your brain</span><span>Collect everything</span>
+  <span>Sort planets</span><span>Spot the odd fish</span><span>Swat bugs</span><span>Lick the right bug</span><span>Beat bosses</span><span>Grow flowers</span><span>Clear lines</span><span>Train your brain</span><span>Bend the light</span><span>Collect everything</span>
+  <span>Sort planets</span><span>Spot the odd fish</span><span>Swat bugs</span><span>Lick the right bug</span><span>Beat bosses</span><span>Grow flowers</span><span>Clear lines</span><span>Train your brain</span><span>Bend the light</span><span>Collect everything</span>
 </div></div>
 
 <section id="games" class="stumpy"><div class="wrap">
@@ -749,7 +760,7 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
       <p class="eyebrow mono"><i></i><b>01</b> Games</p>
       <h2>Our games</h2>
     </div>
-    <p>CosmicPods, Bugs &amp; Blocks, Lizard Lick and Odd Fish are out now on Google Play, one more is in closed testing, and Restfall is coming soon.</p>
+    <p>CosmicPods, Bugs &amp; Blocks, Lizard Lick and Odd Fish are out now on Google Play, one more is in closed testing, and Restfall and Relight Realms are coming soon.</p>
   </div>
   <div class="games">
     <article class="game rv">
@@ -887,7 +898,32 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
         </div>
       </div>
     </article>
-    <div class="workshop rv" id="workshop">
+    <article class="game soon rv">
+      <div class="shot teaser relight pausable" id="relight" aria-hidden="true">
+        <img src="img/relight-dark-1024.webp" srcset="img/relight-dark-640.webp 640w, img/relight-dark-1024.webp 1024w" sizes="(min-width:860px) 540px, 92vw" width="1024" height="500" alt="" loading="lazy">
+        <img class="rl-lit" src="img/relight-lit-1024.webp" srcset="img/relight-lit-640.webp 640w, img/relight-lit-1024.webp 1024w" sizes="(min-width:860px) 540px, 92vw" width="1024" height="500" alt="" loading="lazy">
+        <img class="rl-piece" src="img/relight-emit.webp" style="--x:250;--y:350" width="132" height="132" alt="" loading="lazy">
+        <img class="rl-piece rl-m" id="rl-a" src="img/relight-mirror.webp" style="--x:400;--y:350" width="132" height="132" alt="" loading="lazy">
+        <img class="rl-piece rl-m" id="rl-b" src="img/relight-mirror.webp" style="--x:400;--y:120" width="132" height="132" alt="" loading="lazy">
+        <img class="rl-piece" src="img/relight-gem-off.webp" style="--x:640;--y:120" width="132" height="132" alt="" loading="lazy">
+        <img class="rl-piece rl-on" src="img/relight-gem-on.webp" style="--x:640;--y:120" width="132" height="132" alt="" loading="lazy">
+        <canvas class="rl-beam" id="rl-beam"></canvas>
+        <span class="tag mono">Game 07</span>
+        <span class="say mono" id="relight-say">Tap the mirrors</span>
+      </div>
+      <div class="body">
+        <div class="id">
+          <img src="img/relight-icon.webp" width="192" height="192" alt="" loading="lazy">
+          <div><h3>Relight Realms</h3><p>Logic of Light</p></div>
+        </div>
+        <p class="desc">Turn mirrors, guide beams of light to the gems and bring 18 dark realms back to life.</p>
+        <ul class="chips mono"><li>Puzzle</li><li>Android</li><li class="status soon">Coming soon</li></ul>
+        <div class="actions">
+          <a class="btn ghost" href="#early">Be the first to play</a>
+        </div>
+      </div>
+    </article>
+    <div class="workshop side rv" id="workshop" style="transition-delay:.08s">
       <div>
         <p class="eyebrow mono"><i></i>In the workshop</p>
         <h3>More games are cooking</h3>
@@ -1640,8 +1676,89 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
     requestAnimationFrame(frame);
   })();
 
+  /* ---- Relight Realms: two mirrors lead the beam up and over to the gem in the tree; lit, the realm wakes ---- */
+  (function(){
+    var box = $("relight"); if (!box) return;
+    var cv = $("rl-beam"), ctx = cv.getContext("2d"), say = $("relight-say"), ma = $("rl-a"), mb = $("rl-b");
+    /* the board in the banner's own 1024x500 units: light, mirror A, mirror B, gem; "/" = 0, "\" = 1 */
+    var E = [300, 350], A = [400, 350], B = [400, 120], G = [640, 120];
+    var st = {a: 1, b: 1}, turn = {a: 90, b: 90}, shown = 0, last = 0, won = false, path = [], plen = 0;
+    function trace(){
+      var p = [E, A];
+      if (st.a === 1) p.push([A[0], 530]);
+      else { p.push(B); p.push(st.b === 0 ? G : [-30, B[1]]); }
+      return p;
+    }
+    function lenTo(p, n){ var L = 0; for (var i = 1; i <= n && i < p.length; i++) L += Math.abs(p[i][0] - p[i - 1][0]) + Math.abs(p[i][1] - p[i - 1][1]); return L; }
+    function update(changedAt){
+      path = trace(); plen = lenTo(path, 99);
+      shown = Math.min(shown, lenTo(path, changedAt));
+    }
+    function hello(){ say.textContent = "Tap the mirrors"; }
+    function tap(id, el){
+      if (won) return;
+      st[id] ^= 1; turn[id] += 90; el.style.setProperty("--r", turn[id] + "deg");
+      update(id === "a" ? 1 : 2);
+      say.textContent = st.a === 0 && st.b === 1 ? "Almost there..." : "Guide the light to the gem";
+    }
+    function win(){
+      won = true; box.classList.add("won"); say.innerHTML = 'The realm wakes! <b style="color:#F6D35B">&#9733;&#9733;&#9733;</b>';
+      setTimeout(function(){
+        box.classList.add("fade");
+        setTimeout(function(){
+          box.classList.remove("won");
+          ["a", "b"].forEach(function(k){ st[k] = 1; turn[k] += 90; });
+          ma.style.setProperty("--r", turn.a + "deg"); mb.style.setProperty("--r", turn.b + "deg");
+          shown = 0; update(0); won = false; hello();
+          requestAnimationFrame(function(){ box.classList.remove("fade"); });
+        }, 950);
+      }, 4200);
+    }
+    function draw(t){
+      var r = box.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), cw = Math.round(r.width * k), ch = Math.round(r.height * k);
+      if (cv.width !== cw || cv.height !== ch){ cv.width = cw; cv.height = ch; }
+      var s = cv.width / 1024;
+      ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, 1024, 500);
+      ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+      var pts = [path[0]], left = shown;
+      for (var i = 1; i < path.length && left > 0; i++){
+        var a = path[i - 1], b = path[i], L = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]), f = Math.min(1, left / L);
+        pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]); left -= L;
+      }
+      [[34, "rgba(70,140,255,.14)"], [14, "rgba(90,170,255,.45)"], [5, "rgba(235,246,255,.95)"]].forEach(function(w){
+        ctx.lineWidth = w[0]; ctx.strokeStyle = w[1]; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        for (var j = 1; j < pts.length; j++) ctx.lineTo(pts[j][0], pts[j][1]);
+        ctx.stroke();
+      });
+      /* sparks run along the light */
+      ctx.fillStyle = "rgba(255,255,255,.8)";
+      for (var d = (t * .32) % 46; d < shown; d += 46){
+        var q = d, m = 1;
+        while (m < path.length){ var a2 = path[m - 1], b2 = path[m], L2 = Math.abs(b2[0] - a2[0]) + Math.abs(b2[1] - a2[1]); if (q <= L2){ ctx.fillRect(a2[0] + (b2[0] - a2[0]) * q / L2 - 2.5, a2[1] + (b2[1] - a2[1]) * q / L2 - 2.5, 5, 5); break; } q -= L2; m++; }
+      }
+      var head = pts[pts.length - 1], g = ctx.createRadialGradient(head[0], head[1], 0, head[0], head[1], won ? 90 : 28);
+      g.addColorStop(0, "rgba(160,210,255,.85)"); g.addColorStop(1, "rgba(60,120,255,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(head[0], head[1], won ? 90 : 28, 0, 6.29); ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    update(0);
+    if (calm){ st.a = 0; st.b = 0; ma.style.setProperty("--r", "0deg"); mb.style.setProperty("--r", "0deg"); update(0); shown = plen; box.classList.add("won"); say.textContent = "Light the gem, wake the realm"; requestAnimationFrame(function(){ draw(0); }); return; }
+    hello();
+    ma.addEventListener("click", function(e){ e.stopPropagation(); tap("a", ma); });
+    mb.addEventListener("click", function(e){ e.stopPropagation(); tap("b", mb); });
+    function frame(now){
+      requestAnimationFrame(frame);
+      var dt = Math.min(.05, ((now - last) / 1000) || 0); last = now;
+      if (!box.classList.contains("live") || box.classList.contains("hush") || document.hidden) return;
+      if (shown < plen) shown = Math.min(plen, shown + dt * 1500);
+      if (!won && shown >= plen && st.a === 0 && st.b === 0) win();
+      draw(now);
+    }
+    requestAnimationFrame(frame);
+  })();
+
   /* while the page scrolls, everything that moves on its own holds still */
-  var hushers = [pond, jungle, flies, night, scene, lantern, $("brook"), $("restfall")].filter(Boolean), hushT = 0, hushed = false;
+  var hushers = [pond, jungle, flies, night, scene, lantern, $("brook"), $("restfall"), $("relight")].filter(Boolean), hushT = 0, hushed = false;
   addEventListener("scroll", function(){
     if (!hushed){ hushed = true; hushers.forEach(function(t){ t.classList.add("hush"); }); }
     clearTimeout(hushT);
