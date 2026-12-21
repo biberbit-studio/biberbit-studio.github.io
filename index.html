@@ -296,6 +296,14 @@ h2{margin:0;font-family:var(--display);font-size:clamp(2rem,4.6vw,3.1rem);line-h
 @media(min-width:760px){.workshop.side{grid-template-columns:1fr}}
 @media(max-width:560px){.game.soon .teaser.brook{aspect-ratio:1024/500}}
 
+
+/* ---------- Restfall: tilt the plank, the ball gets one run to come to rest in the cup ---------- */
+.js .teaser.restfall{cursor:pointer}
+.restfall{background:#1d4f86}
+.rf-logo{position:absolute;right:3.5%;top:5.5%;width:40%;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.rf-cv{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+@media(max-width:560px){.game.soon .teaser.restfall{aspect-ratio:1024/500}}
+
 /* ---------- coming soon: two tiny playable teasers ---------- */
 .soon-head{grid-column:1/-1;margin:14px 0 -6px}
 .game.soon .shot>img:first-child{transform:none}
@@ -705,7 +713,7 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
       <a class="btn primary" href="#games">See our games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn ghost" href="#contact">Say hello</a>
     </div>
-    <p class="note mono"><span>3 on Google Play</span><span>1 in testing</span><span>1 coming soon</span><span>More in the workshop</span></p>
+    <p class="note mono"><span>4 on Google Play</span><span>1 in testing</span><span>1 coming soon</span><span>More in the workshop</span></p>
   </div>
   <div class="stage" id="stage">
     <i class="floor" aria-hidden="true"></i>
@@ -741,7 +749,7 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
       <p class="eyebrow mono"><i></i><b>01</b> Games</p>
       <h2>Our games</h2>
     </div>
-    <p>CosmicPods, Bugs &amp; Blocks, Lizard Lick and Odd Fish are out now on Google Play, and one more is in closed testing.</p>
+    <p>CosmicPods, Bugs &amp; Blocks, Lizard Lick and Odd Fish are out now on Google Play, one more is in closed testing, and Restfall is coming soon.</p>
   </div>
   <div class="games">
     <article class="game rv">
@@ -854,11 +862,32 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
         <p class="desc">Help a little beaver bring the brook back: route the rain, fell trees, hop across logs and play a whole map of cute mini games.</p>
         <ul class="chips mono"><li>Puzzle</li><li>Arcade</li><li>Android</li><li class="status">In closed testing</li></ul>
         <div class="actions">
+          <a class="btn primary" href="https://beaversbrook.biberbit.com/">Game page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn ghost" href="#early">Play it early</a>
         </div>
       </div>
     </article>
-    <div class="workshop side rv" id="workshop" style="transition-delay:.08s">
+    <article class="game soon rv" style="transition-delay:.08s">
+      <div class="shot teaser restfall pausable" id="restfall" aria-hidden="true">
+        <img src="img/restfall-bg-1024.webp" srcset="img/restfall-bg-640.webp 640w, img/restfall-bg-1024.webp 1024w" sizes="(min-width:860px) 540px, 92vw" width="1024" height="500" alt="" loading="lazy">
+        <img class="rf-logo" src="img/restfall-logo.webp" width="800" height="110" alt="" loading="lazy">
+        <canvas class="rf-cv" id="rf-cv"></canvas>
+        <span class="tag mono">Game 06</span>
+        <span class="say mono" id="rf-say">Tap to tilt the plank</span>
+      </div>
+      <div class="body">
+        <div class="id">
+          <img src="img/restfall-icon.webp" width="192" height="192" alt="" loading="lazy">
+          <div><h3>Restfall</h3><p>A Puzzle of Real Physics</p></div>
+        </div>
+        <p class="desc">Set the planks, choose their materials, then press Release once. Wood, ice, felt and steel all behave for real, and the ball has to come to rest in the cup. Coming soon to Google Play.</p>
+        <ul class="chips mono"><li>Puzzle</li><li>Physics</li><li>Android</li><li class="status soon">Coming soon</li></ul>
+        <div class="actions">
+          <a class="btn ghost" href="#early">Be the first to play</a>
+        </div>
+      </div>
+    </article>
+    <div class="workshop rv" id="workshop">
       <div>
         <p class="eyebrow mono"><i></i>In the workshop</p>
         <h3>More games are cooking</h3>
@@ -1512,8 +1541,107 @@ footer .legal{flex-basis:100%;margin:0;font-size:.84rem}
     requestAnimationFrame(frame);
   })();
 
+  /* ---- Restfall: a tap tilts the plank; then the gate lifts once and the ball must come to rest in the cup ---- */
+  (function(){
+    var box = $("restfall"); if (!box) return;
+    var cv = $("rf-cv"), ctx = cv.getContext("2d"), say = $("rf-say");
+    function pic(n){ var i = new Image(); i.onload = function(){ dirty = true; }; i.src = "img/restfall-" + n + ".webp"; return i; }
+    function ok(i){ return i.complete && i.naturalWidth > 0; }
+    var dirty = true, IM = {wood: pic("wood"), felt: pic("felt"), steel: pic("steel"), ball: pic("ball"), pivot: pic("pivot"), flag: pic("flag")};
+    /* the same numbers were tuned offline: only the third angle (4 degrees) ends at rest in the cup */
+    var ANG = [-16, 32, 4, 18], ai = 0, a = -16, R = 18, G = 900, STEP = 1 / 240, D = Math.PI / 180, WAIT = 2.6;
+    var MAT = {wood: {e: .30, crr: .020}, steel: {e: .45, crr: .010}, felt: {e: .10, crr: .20}};
+    var STAT = [[30, 124, 300, 214, "wood"], [0, 470, 1024, 470, "felt"], [790, 400, 790, 470, "steel"], [930, 400, 930, 470, "steel"], [790, 470, 930, 470, "felt"]];
+    var PX = 520, PY = 300, HALF = 140, CUP0 = 790, CUP1 = 930, GATE = 100;
+    var b, spin = 0, still = 0, state = "aim", timer = 0, taps = 0, gateUp = 0, acc = 0, last = 0, bits = [], S = null;
+    function home(){ b = {x: 82, y: 122.3, vx: 0, vy: 0, t: 0}; spin = 0; still = 0; timer = 0; taps = 0; gateUp = 0; state = "aim"; say.textContent = "Tap to tilt the plank"; }
+    function plank(){ var c = Math.cos(a * D), s = Math.sin(a * D); return [PX - c * HALF, PY - s * HALF, PX + c * HALF, PY + s * HALF, "wood"]; }
+    if (calm){ ai = 2; a = 4; b = {x: 853, y: 452}; state = "calm"; say.textContent = "Set the plank. Release once."; }
+    else home();
+    box.addEventListener("click", function(){ if (state === "aim"){ ai = (ai + 1) % ANG.length; timer = 0; taps++; } });
+    function step(){
+      b.vy += G * STEP;
+      var touch = null;
+      for (var k = 0; k < S.length; k++){
+        var g = S[k], dx = g[2] - g[0], dy = g[3] - g[1], l2 = dx * dx + dy * dy;
+        var u = Math.max(0, Math.min(1, ((b.x - g[0]) * dx + (b.y - g[1]) * dy) / l2));
+        var nx = b.x - (g[0] + dx * u), ny = b.y - (g[1] + dy * u), d = Math.hypot(nx, ny);
+        if (d < R + .6 && d > 1e-6){
+          nx /= d; ny /= d; if (d < R){ b.x += nx * (R - d); b.y += ny * (R - d); }
+          var vn = b.vx * nx + b.vy * ny, M = MAT[g[4]];
+          if (vn < 0){ var e = -vn > 60 ? M.e : 0; b.vx -= (1 + e) * vn * nx; b.vy -= (1 + e) * vn * ny; }
+          touch = {nx: nx, ny: ny, m: M};
+        }
+      }
+      if (touch){                                         /* rolling: the surface brakes it, gravity pulls 5/7 along it */
+        var tx = -touch.ny, ty = touch.nx, vt = b.vx * tx + b.vy * ty;
+        var brake = touch.m.crr * G * STEP * (touch.ny < 0 ? -touch.ny : .2);
+        var nvt = Math.abs(vt) <= brake ? 0 : vt - Math.sign(vt) * brake;
+        b.vx += (nvt - vt) * tx; b.vy += (nvt - vt) * ty;
+        var gt = G * ty; b.vx -= (2 / 7) * gt * STEP * tx; b.vy -= (2 / 7) * gt * STEP * ty;
+      }
+      b.x += b.vx * STEP; b.y += b.vy * STEP; b.t += STEP; spin += b.vx * STEP / R;
+      still = (touch && Math.hypot(b.vx, b.vy) < 6) ? still + STEP : 0;
+    }
+    function finish(){
+      var win = still > .4 && b.x > CUP0 && b.x < CUP1;
+      state = "done";
+      if (win){
+        say.innerHTML = 'At rest in the cup! <b style="color:#F6D35B">&#9733;&#9733;&#9733;</b>';
+        for (var i = 0; i < 26; i++) bits.push({x: 860, y: 420, vx: (Math.random() - .5) * 420, vy: -260 - Math.random() * 260, l: .9 + Math.random() * .5, c: ["#F6D35B", "#F0A33C", "#9FDDF2", "#F2EFE8"][i % 4]});
+      } else say.textContent = "Not at rest in the cup. Tilt the plank and try again";
+      setTimeout(function(){
+        if (win) ai = 0; else if (!taps) ai = (ai + 1) % ANG.length;   /* nobody playing: try the next angle by itself */
+        home();
+      }, win ? 3000 : 1900);
+    }
+    function strip(im, x0, y0, x1, y1, th, off){
+      if (!ok(im)) return;
+      ctx.save(); ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0));
+      ctx.drawImage(im, 0, -off, Math.hypot(x1 - x0, y1 - y0), th); ctx.restore();
+    }
+    function draw(){
+      var s = cv.width / 1024;
+      ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, 1024, 500);
+      ctx.translate(28, 12);                              /* the whole bench sits a little clear of the Game 06 tag */
+      strip(IM.felt, -28, 470, 1024, 470, 30, 0);
+      strip(IM.wood, 30, 124, 300, 214, 16, 0);
+      var p = plank(); strip(IM.wood, p[0], p[1], p[2], p[3], 16, 0);
+      if (ok(IM.pivot)) ctx.drawImage(IM.pivot, PX - 15 - 8 * Math.sin(a * D), PY - 15 + 8 * Math.cos(a * D), 30, 30);
+      strip(IM.steel, CUP0, 396, CUP0, 470, 14, 7); strip(IM.steel, CUP1, 396, CUP1, 470, 14, 7);
+      if (ok(IM.flag)) ctx.drawImage(IM.flag, CUP1 - 3, 318, 59, 80);
+      if (gateUp < 24){ ctx.globalAlpha = 1 - gateUp / 24; strip(IM.steel, GATE, 84 - gateUp, GATE, 140 - gateUp, 10, 0); ctx.globalAlpha = 1; }
+      if (ok(IM.ball)){ ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(spin); ctx.drawImage(IM.ball, -R, -R, 2 * R, 2 * R); ctx.restore(); }
+      if (state === "aim"){                               /* the ring fills, then the gate lifts */
+        ctx.strokeStyle = "rgba(246,211,91,.95)"; ctx.lineWidth = 4; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(b.x, b.y, R + 8, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(1, timer / WAIT)); ctx.stroke();
+      }
+      for (var q = 0; q < bits.length; q++){ ctx.fillStyle = bits[q].c; ctx.fillRect(bits[q].x - 3, bits[q].y - 3, 6, 6); }
+    }
+    function frame(now){
+      requestAnimationFrame(frame);
+      var dt = Math.min(.05, ((now - last) / 1000) || 0); last = now;
+      if (!box.classList.contains("live") || box.classList.contains("hush") || document.hidden) return;
+      var r = box.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), cw = Math.round(r.width * k), ch = Math.round(r.height * k);
+      if (cv.width !== cw || cv.height !== ch){ cv.width = cw; cv.height = ch; dirty = true; }
+      if (state === "calm"){ if (dirty){ dirty = false; draw(); } return; }
+      if (state === "aim"){
+        a += (ANG[ai] - a) * Math.min(1, dt * 14);
+        timer += dt;
+        if (timer >= WAIT){ a = ANG[ai]; S = STAT.concat([plank()]); state = "run"; acc = 0; say.textContent = "Released!"; }
+      } else if (state === "run"){
+        gateUp = Math.min(24, gateUp + dt * 160);
+        acc += dt;
+        while (acc >= STEP && state === "run"){ acc -= STEP; step(); if (still > .4 || b.t > 9) finish(); }
+      }
+      for (var j = bits.length - 1; j >= 0; j--){ var c = bits[j]; c.l -= dt; if (c.l <= 0){ bits.splice(j, 1); continue; } c.vy += 700 * dt; c.x += c.vx * dt; c.y += c.vy * dt; }
+      draw();
+    }
+    requestAnimationFrame(frame);
+  })();
+
   /* while the page scrolls, everything that moves on its own holds still */
-  var hushers = [pond, jungle, flies, night, scene, lantern, $("brook")].filter(Boolean), hushT = 0, hushed = false;
+  var hushers = [pond, jungle, flies, night, scene, lantern, $("brook"), $("restfall")].filter(Boolean), hushT = 0, hushed = false;
   addEventListener("scroll", function(){
     if (!hushed){ hushed = true; hushers.forEach(function(t){ t.classList.add("hush"); }); }
     clearTimeout(hushT);
